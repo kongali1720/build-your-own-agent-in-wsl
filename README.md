@@ -2,84 +2,117 @@
   <img src="https://raw.githubusercontent.com/kongali1720/kongali1720/main/kongali1720-github-profile-banner.png" width="100%" alt="KONGALI1720 Cybersecurity and Engineering Banner">
 </p>
 
-# Build Your Own Agent in WSL
+<h1 align="center">🤖 BUILD YOUR OWN AGENT IN WSL</h1>
 
-> Build a simple AI agent from scratch on WSL. No heavy frameworks, no magic — just code, step by step.
+<p align="center">
+  <b>BUILD · REASON · ACT · VERIFY</b><br />
+  Build a simple AI agent from scratch on WSL. No heavy frameworks, no magic — just code, step by step.
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
-[![GitHub stars](https://img.shields.io/github/stars/kongali1720/build-your-own-agent-in-wsl?style=social)](https://github.com/kongali1720/build-your-own-agent-in-wsl/stargazers)
-[![Made in Indonesia](https://img.shields.io/badge/made%20in-Indonesia-red)](https://github.com/kongali1720)
+<p align="center">
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-F7DF1E?style=for-the-badge&logo=opensourceinitiative&logoColor=black" alt="License: MIT" /></a>
+  <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-Welcome-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="PRs Welcome" /></a>
+  <a href="https://github.com/kongali1720/build-your-own-agent-in-wsl/stargazers"><img src="https://img.shields.io/github/stars/kongali1720/build-your-own-agent-in-wsl?style=for-the-badge&logo=github&color=181717" alt="GitHub stars" /></a>
+  <a href="https://github.com/kongali1720"><img src="https://img.shields.io/badge/Made_in-Indonesia-FF0000?style=for-the-badge" alt="Made in Indonesia" /></a>
+  <a href="https://www.paypal.com/paypalme/bungtempong99"><img src="https://img.shields.io/badge/PayPal-bungtempong99-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal bungtempong99" /></a>
+</p>
 
-A hands-on, beginner-friendly tutorial to build a minimal AI agent from scratch on **Windows Subsystem for Linux (WSL)** — no LangChain, no LlamaIndex, no heavy frameworks. Just Python, an LLM API, and ~100 lines of code.
+<p align="center">
+  A hands-on, beginner-friendly tutorial to build a minimal AI agent from scratch on <strong>Windows Subsystem for Linux (WSL)</strong> — no LangChain, no LlamaIndex, no heavy frameworks. Just Python, an LLM API, and ~100 lines of code.
+</p>
 
-## ✨ Why this repo?
+---
 
-- **Zero framework** — understand every line, no magic
-- **Beginner friendly** — assumes only basic Python
-- **WSL native** — tuned for Windows + Linux workflow
-- **Runnable** — every step ends with working code
+## 🧠 Agent Loop Architecture
+
+An AI agent runs a controlled <strong>Reason–Act–Observe</strong> loop backed by explicit message history, step bounds (<code>max_steps</code>), and host-side tool validation before executing local commands in WSL.
+
+```mermaid
+flowchart TD
+    A[User Prompt + State] --> B[Build Messages: system + history]
+    B --> C[Call LLM Chat Completions API]
+    C --> D{Tool Calls Returned?}
+    D -->|Yes: Act| E{Validate Tool & Args}
+    E -->|Invalid / Blocked| F[Append Error Observation]
+    E -->|Valid| G[Run Local WSL Tool with Timeout]
+    G --> H[Append Tool Result to History]
+    F --> H
+    H --> I{Reached max_steps?}
+    I -->|No| B
+    I -->|Yes| J[Return Step-Limit Fallback]
+    D -->|No: Finish| K[Return Final Answer]
+```
+
+- **Explicit loop bounds:** Cap iterations and command timeouts so broken tool calls cannot loop endlessly or waste API quota.
+- **Host-side guardrails:** Validate tool names and JSON arguments before calling local WSL functions or `subprocess`.
+- **Bounded memory:** Keep system instructions and relevant turns while trimming older entries to control token usage and latency.
+
+---
+
+## ✨ Why This Repo?
+
+- **Zero framework** — understand every line, no hidden magic.
+- **Beginner friendly** — assumes only basic Python.
+- **WSL native** — tuned for Windows + Linux terminal workflows.
+- **Runnable** — every step maps to working Python code in `examples/`.
+
+---
 
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/kongali1720/build-your-own-agent-in-wsl.git
+git clone [https://github.com/kongali1720/build-your-own-agent-in-wsl.git](https://github.com/kongali1720/build-your-own-agent-in-wsl.git)
 cd build-your-own-agent-in-wsl
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 python examples/02_first_call.py
 ```
 
+---
+
 ## 📚 Tutorial Outline
 
-| Step | Topic | File |
-|------|-------|------|
-| 1 | Setup WSL + Python | `docs/01-setup.md` |
-| 2 | Call an LLM API | `docs/02-llm-call.md` |
-| 3 | Tool use (function calling) | `docs/03-tools.md` |
-| 4 | Agent loop (ReAct) | `docs/04-agent-loop.md` |
-| 5 | Memory & state | `docs/05-memory.md` |
-| 6 | Ship it | `docs/06-ship.md` |
+| Step | Topic | Guide | Example |
+|---|---|---|---|
+| 1 | Setup WSL + Python | [`docs/01-setup.md`](docs/01-setup.md) | `examples/01_hello_wsl.py` |
+| 2 | Call an LLM API | [`docs/02-llm-call.md`](docs/02-llm-call.md) | `examples/02_first_call.py` |
+| 3 | Tool use (function calling) | [`docs/03-tools.md`](docs/03-tools.md) | `examples/03_tool_use.py` |
+| 4 | Agent loop (ReAct) | [`docs/04-agent-loop.md`](docs/04-agent-loop.md) | `examples/04_agent_loop.py` |
+| 5 | Memory & state | [`docs/05-memory.md`](docs/05-memory.md) | `examples/05_memory.py` |
+| 6 | Ship it | [`docs/06-ship.md`](docs/06-ship.md) | `examples/06_ship.py` |
+
+---
 
 ## 🗺️ Roadmap
 
-- [x] Repo scaffold
-- [x] Step 1: Setup guide
-- [x] Step 2: First LLM call
-- [x] Step 3: Add tools
-- [x] Step 4: Agent loop
-- [ ] Step 5: Memory
-- [ ] v1.0 release
+- [x] Repository scaffold and CI syntax check
+- [x] Step 1–6 guides and example scripts
+- [x] Mermaid ReAct flowchart and architectural notes
+- [ ] Expand automated unit tests for tool and memory modules
+
+---
 
 ## 🤝 Contributing
 
-Pull requests are welcome! Open an issue first to discuss what you'd like to change.
+Pull requests and issues are welcome. Open an issue first to discuss proposed changes or new exercises.
+
+---
 
 ## 📄 License
 
-MIT © 2026 kongali1720
+Released under the [MIT License](LICENSE) © 2026 kongali1720.
 
 ---
 
-<div align="center">
-
-<a href="https://www.paypal.com/paypalme/bungtempong99">
-<img src="https://img.shields.io/badge/☕-Support_Development-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000">
-</a>
-
-</div>
-
-Your support helps sustain development, improve documentation,
-maintain existing projects, build new tools, and dedicate more time
-to open-source work.
-
----
-
-<div align="center">
-
-### BUILD · SECURE · ANALYZE · INNOVATE
-
-**KONGALI1720 — Open Source Ecosystem**
-
-</div>
+<p align="center">
+  <a href="https://www.paypal.com/paypalme/bungtempong99">
+    <img src="https://img.shields.io/badge/☕_Support_Development_(PayPal)-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Support Development via PayPal" />
+  </a><br /><br />
+  Your support helps sustain development, improve documentation,<br />
+  maintain existing projects, build new tools, and dedicate more time<br />
+  to open-source work.<br /><br />
+  <strong>BUILD · REASON · ACT · VERIFY</strong><br />
+  <sub>KONGALI1720 — Open Source Ecosystem</sub>
+</p>
