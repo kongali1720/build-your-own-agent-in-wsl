@@ -138,60 +138,37 @@ Released under the [MIT License](LICENSE) © 2026 kongali1720.
   <strong>BUILD · REASON · ACT · VERIFY</strong><br />
   <sub>KONGALI1720 — Open Source Ecosystem</sub>
 </p>
-
 ---
 
 ## 📁 Project Structure
 
 ```text
 build-your-own-agent-in-wsl/
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # GitHub Actions CI for compileall and pytest
-├── .venv/                      # Local Python virtual environment (ignored by Git)
-├── .wiki/                      # Local clone of GitHub Wiki repository (ignored by Git)
+├── .github/workflows/ci.yml    # GitHub Actions CI (compileall & pytest)
 ├── agent/
 │   ├── __init__.py
-│   ├── cli.py                  # CLI entry point (`wsl-agent`), `.env` loader, and `--max-steps` clamping
-│   └── loop.py                 # Iterative tool-calling loop, JSON argument parsing, and step limits
+│   ├── cli.py                  # CLI entry point (`wsl-agent`), `.env` loader & `--max-steps` clamping
+│   └── loop.py                 # Tool-calling loop, JSON argument validation & step limits
 ├── docs/
-│   ├── 04-agent-loop.md        # Agent loop execution guide
+│   ├── 04-agent-loop.md        # Agent loop guide
 │   ├── 05-memory.md            # Persistent memory guide
-│   └── 06-ship.md              # Packaging, CLI execution, and verification guide
+│   └── 06-ship.md              # Packaging & verification guide
 ├── examples/
-│   ├── 05_memory.py            # Multi-turn conversation example with `run_with_memory`
-│   └── 06_ship.py              # CLI shipping and execution example
+│   ├── 05_memory.py            # Multi-turn conversation with `run_with_memory`
+│   └── 06_ship.py              # CLI shipping & execution example
 ├── memory/
 │   ├── __init__.py
-│   └── store.py                # JSON-backed conversation store with `max_messages` trimming
+│   └── store.py                # JSON conversation history & `max_messages` trimming
 ├── tests/
-│   └── test_agent_core.py      # Unit tests for guardrails, memory store, agent loop, and CLI
+│   └── test_agent_core.py      # Unit tests for guardrails, memory, loop & CLI
 ├── tools/
 │   ├── __init__.py
-│   └── guard.py                # Command allowlist, timeout handling, empty input guard, and output truncation
-├── pyproject.toml              # Package metadata, dependencies, and `wsl-agent` console script
-├── README.md                   # Project overview, folder structure, and roadmap
-└── requirements.txt            # Python package dependencies
+│   └── guard.py                # Command allowlist, timeout handling & output truncation
+├── pyproject.toml              # Package metadata & `wsl-agent` console script
+├── README.md                   # Project overview, structure & roadmap
+└── requirements.txt            # Python dependencies
 🗺️ Roadmap
-Phase 1 — Core Loop, Guardrails & Memory (Completed)
-Implement iterative tool-calling loop (agent/loop.py) with JSON error recovery and max_steps clamping.
-
-Enforce safe WSL command execution (tools/guard.py) with allowlisting, timeouts, and output truncation.
-
-Add persistent JSON conversation history (memory/store.py) and run_with_memory example (examples/05_memory.py).
-
-Set up unit tests (tests/test_agent_core.py) and GitHub Actions CI.
-
-Phase 2 — Packaging, CLI & Wiki Documentation (Completed)
-Expose wsl-agent CLI entry point (agent/cli.py and pyproject.toml) with --prompt, --max-steps, and --system-prompt flags.
-
-Document shipping and verification steps in docs/06-ship.md.
-
-Publish English Wiki pages, _Sidebar.md, and _Footer.md for kongali1720/build-your-own-agent-in-wsl.
-
-Phase 3 — Observability & Tooling Expansion (Planned)
-Add structured step and tool-call logging hooks for debugging multi-step runs.
-
-Expand read-only diagnostic tools with strict JSON schema validation and tests.
-
-Add configurable memory session namespaces and export/reset utilities.
+Phase	Status	Key Deliverables
+Phase 1: Core Loop, Guardrails & Memory	Completed	Iterative run_agent_loop (agent/loop.py), safe command guardrails (tools/guard.py), JSON MemoryStore (memory/store.py), examples/05_memory.py, unit tests (tests/test_agent_core.py), and GitHub Actions CI
+Phase 2: Packaging, CLI & Wiki Docs	Completed	wsl-agent console script (agent/cli.py, pyproject.toml), docs/06-ship.md, and English GitHub Wiki pages with _Sidebar.md & _Footer.md
+Phase 3: Observability & Tooling	Planned	Structured step/tool-call logging hooks, extra read-only diagnostic tools with schema validation, and memory session export/reset utilities
