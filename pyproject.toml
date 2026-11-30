@@ -1,19 +1,20 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "build-your-own-agent-in-wsl"
 version = "0.1.0"
-description = "Minimal AI agent tutorial and modular CLI in WSL"
+description = "Build your own AI agent in WSL with guardrails, memory, and CLI."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
-dependencies = ["pytest"]
+dependencies = [
+    "pytest>=7.0",
+]
 
 [project.scripts]
 wsl-agent = "agent.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["agent*", "tools*", "memory*", "examples*"]
+include = ["agent*", "tools*", "memory*", "examples*", "tests*"]
