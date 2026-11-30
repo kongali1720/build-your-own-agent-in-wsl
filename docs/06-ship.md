@@ -1,26 +1,24 @@
-# Step 6: Ship It & Run the CLI
+# 06 — Ship, Package, and Verify
 
-Once the agent loop, tool guardrails, and memory store are in place, package the project cleanly and verify behavior through CLI commands and automated tests.
+## Package and CLI Entry Point
 
-## Install & Run the CLI
+Configure `pyproject.toml` with the `wsl-agent` console script pointing to `agent.cli:main`:
 
-Activate the virtual environment in WSL and install the project in editable mode:
+```toml
+[project.scripts]
+wsl-agent = "agent.cli:main"
+Activate the virtual environment and run the CLI help check:
 
-```bash
-cd ~/build-your-own-agent-in-wsl
+Bash
 source .venv/bin/activate
-pip install -e . --no-build-isolation
-```
+wsl-agent --help
+Run a prompt with explicit step and system prompt options (requires OPENAI_API_KEY in .env or environment):
 
-Run the CLI directly via the `wsl-agent` console script or module path:
+Bash
+wsl-agent --prompt "Check current directory with pwd" --max-steps 3 --system-prompt "You are a concise WSL assistant."
+Compile and Run Unit Tests
+Verify bytecode compilation across all packages and execute pytest:
 
-```bash
-wsl-agent --prompt "Check current directory with pwd" --max-steps 4
-python -m agent.cli --prompt "List files in the current directory" --max-steps 4
-```
-
-## Pre-Ship Checklist
-
-- **Syntax & bytecode check:** `python -m compileall -q agent tools memory examples tests`
-- **Unit test suite:** `PYTHONPATH=. pytest -v`
-- **Git cleanliness:** Ensure `.env` and local runtime state files are ignored before pushing to `main`.
+Bash
+python3 -m compileall -q agent tools memory examples tests
+PYTHONPATH=. python3 -m pytest tests/test_agent_core.py -v
