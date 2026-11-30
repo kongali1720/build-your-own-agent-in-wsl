@@ -1,10 +1,33 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Virtual environments
 .venv/
 venv/
 env/
+ENV/
+
+# Secrets & environment variables
 .env
+.env.*
+!.env.example
+
+# Agent runtime state & logs
 .agent_memory.json
 *.log
+
+# Testing, build & coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# OS & editor artifacts
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
