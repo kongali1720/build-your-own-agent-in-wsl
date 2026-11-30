@@ -48,7 +48,7 @@ python examples/02_first_call.py
 - [x] Step 1: Setup guide
 - [x] Step 2: First LLM call
 - [x] Step 3: Add tools
-- [ ] Step 4: Agent loop
+- [x] Step 4: Agent loop
 - [ ] Step 5: Memory
 - [ ] v1.0 release
 
