@@ -1,22 +1,26 @@
+# Step 6: Ship It & Run the CLI
 
-Step 6: Packaging & Shipping Your Agent
-Once your agent loop and memory work reliably in WSL, turn it into a clean CLI command you can invoke from any directory.
+Once the agent loop, tool guardrails, and memory store are in place, package the project cleanly and verify behavior through CLI commands and automated tests.
 
-What You Will Build
-An executable CLI entrypoint (agent-wsl) with argument parsing (--prompt, --reset, --model).
+## Install & Run the CLI
 
-Environment validation so missing .env or API keys fail fast with a clear message.
+Activate the virtual environment in WSL and install the project in editable mode:
 
-Runnable example in examples/06_ship.py.
-
-Ship Checklist
-[ ] API key loaded from environment (.env excluded via .gitignore)
-
-[ ] Graceful handling of network/API errors and max loop iterations
-
-[ ] Executable entrypoint tested inside WSL .venv
-
-Run the Example
-Bash
+```bash
+cd ~/build-your-own-agent-in-wsl
 source .venv/bin/activate
-python examples/06_ship.py --prompt "Check current directory and Python version"
+pip install -e . --no-build-isolation
+```
+
+Run the CLI directly via the `wsl-agent` console script or module path:
+
+```bash
+wsl-agent --prompt "Check current directory with pwd" --max-steps 4
+python -m agent.cli --prompt "List files in the current directory" --max-steps 4
+```
+
+## Pre-Ship Checklist
+
+- **Syntax & bytecode check:** `python -m compileall -q agent tools memory examples tests`
+- **Unit test suite:** `PYTHONPATH=. pytest -v`
+- **Git cleanliness:** Ensure `.env` and local runtime state files are ignored before pushing to `main`.
