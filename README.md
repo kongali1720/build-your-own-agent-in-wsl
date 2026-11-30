@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  A hands-on, beginner-friendly tutorial to build a minimal AI agent from scratch on <strong>Windows Subsystem for Linux (WSL)</strong> — no LangChain, no LlamaIndex, no heavy frameworks. Just Python, an LLM API, and ~100 lines of code.
+  A hands-on, beginner-friendly tutorial to build a minimal AI agent from scratch on <strong>Windows Subsystem for Linux (WSL)</strong> — no LangChain, no LlamaIndex, no heavy frameworks. Just Python, an LLM API, and clean modular code.
 </p>
 
 ---
@@ -49,12 +49,34 @@ flowchart TD
 
 ---
 
-## ✨ Why This Repo?
+## 📂 Repository Structure
 
-- **Zero framework** — understand every line, no hidden magic.
-- **Beginner friendly** — assumes only basic Python.
-- **WSL native** — tuned for Windows + Linux terminal workflows.
-- **Runnable** — every step maps to working Python code in `examples/`.
+```text
+build-your-own-agent-in-wsl/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── agent/
+│   └── loop.py
+├── tools/
+│   └── guard.py
+├── memory/
+│   └── store.py
+├── docs/
+│   ├── 04-agent-loop.md
+│   └── 05-memory.md
+├── examples/
+│   ├── 01_hello_wsl.py
+│   ├── 02_first_call.py
+│   ├── 03_tool_use.py
+│   ├── 04_agent_loop.py
+│   ├── 05_memory.py
+│   └── 06_ship.py
+└── tests/
+    └── test_agent_core.py
+```
 
 ---
 
@@ -88,9 +110,9 @@ python examples/02_first_call.py
 ## 🗺️ Roadmap
 
 - [x] Repository scaffold and CI syntax check
-- [x] Step 1–6 guides and example scripts
-- [x] Mermaid ReAct flowchart and architectural notes
-- [ ] Expand automated unit tests for tool and memory modules
+- [x] Modular `agent/`, `tools/`, and `memory/` packages
+- [x] Mermaid ReAct flowchart and documentation guides
+- [x] Core unit tests in `tests/test_agent_core.py`
 
 ---
 

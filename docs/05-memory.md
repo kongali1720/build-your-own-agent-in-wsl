@@ -1,21 +1,18 @@
-# Step 5: Conversation Memory & State
+# Step 5: Memory & State
 
-A stateless agent forgets everything after a single turn. To build a useful WSL assistant, your agent needs **short-term message history** (within a session) and **persistent state** (saved to disk across runs).
+Persisting message history to disk lets an agent resume context across runs while keeping token growth bounded.
 
-## What You Will Build
+## Persistence Flow
 
-- Sliding-window conversation memory so token usage stays bounded.
-- JSON-backed state persistence so chat history survives terminal restarts.
-- Runnable example in `examples/05_memory.py`.
+```mermaid
+flowchart LR
+    A[Session Messages] --> B[Trim to max_messages]
+    B --> C[Serialize JSON]
+    C --> D[(state/memory.json)]
+    D --> E[Load Recent Turns on Next Run]
+```
 
-## Core Concepts
+## Key Trade-Offs
 
-1. **System Prompt + History Buffer:** Keep the `system` role at index `0` and trim oldest `user`/`assistant` pairs when history exceeds `max_messages`.
-2. **Disk State (`memory_state.json`):** Serialize messages to JSON so you can resume a session or inspect past tool outputs.
-3. **Reset / Clear State:** Provide a clean way to start fresh without deleting your code.
-
-## Run the Example
-
-```bash
-source .venv/bin/activate
-python examples/05_memory.py
+- **History length vs. cost:** Longer history improves continuity but increases input tokens and latency on every step.
+- **Atomic vs. frequent writes:** Save after completed turns rather than on every intermediate token.
