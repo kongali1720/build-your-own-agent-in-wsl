@@ -20,7 +20,7 @@ def run_agent_loop(
         {"role": "user", "content": user_prompt},
     ]
 
-    for _ in range(max_steps):
+    for _ in range(max(1, max_steps)):
         response = client.chat.completions.create(
             model=model,
             messages=messages,

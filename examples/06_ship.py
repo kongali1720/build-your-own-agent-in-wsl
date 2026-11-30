@@ -1,63 +1,27 @@
-import argparse
+from __future__ import annotations
+
 import os
-import subprocess
-import sys
-from dotenv import load_dotenv
-from openai import OpenAI
+from pathlib import Path
 
-load_dotenv()
+from agent.cli import main as cli_main
 
-def run_bash(command: str) -> str:
-completed = subprocess.run(
-["bash", "-lc", command],
-capture_output=True,
-text=True,
-timeout=15,
-)
-output = (completed.stdout or "") + (completed.stderr or "")
-return output.strip() or "(no output)"
 
-def build_agent(prompt: str, model: str, max_steps: int = 5) -> str:
-api_key = os.getenv("OPENAI_API_KEY")
-base_url = os.getenv("OPENAI_BASE_URL")
-if not api_key:
-raise RuntimeError("Missing OPENAI_API_KEY in environment or .env")
+def _load_env_file(env_path: Path) -> None:
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, val = stripped.split("=", 1)
+        os.environ.setdefault(key.strip(), val.strip().strip("'").strip('"'))
 
-client = OpenAI(api_key=api_key, base_url=base_url) if base_url else OpenAI(api_key=api_key)
-messages = [
-    {
-        "role": "system",
-        "content": (
-            "You are a practical WSL CLI agent. Prefix a command with 'CMD: ' "
-            "when you need to run a safe read-only shell check, or answer directly."
-        ),
-    },
-    {"role": "user", "content": prompt},
-]
 
-for _ in range(max_steps):
-    res = client.chat.completions.create(model=model, messages=messages)
-    content = (res.choices[0].message.content or "").strip()
-    if content.startswith("CMD:"):
-        cmd = content.removeprefix("CMD:").strip()
-        obs = run_bash(cmd)
-        messages.append({"role": "assistant", "content": content})
-        messages.append({"role": "user", "content": f"Tool output:\n{obs}"})
-    else:
-        return content
+def main() -> int:
+    _load_env_file(Path(".env"))
+    default_prompt = os.getenv("AGENT_SHIP_PROMPT", "Check current directory with pwd and summarize.")
+    return cli_main(["--prompt", default_prompt, "--max-steps", "4"])
 
-return "Reached maximum reasoning steps without a final answer."
-def main() -> None:
-parser = argparse.ArgumentParser(description="Shipped WSL Agent CLI")
-parser.add_argument("--prompt", required=True, help="Task or question for the agent")
-parser.add_argument("--model", default=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), help="Model name")
-args = parser.parse_args()
 
-try:
-    answer = build_agent(prompt=args.prompt, model=args.model)
-    print(answer)
-except Exception as exc:
-    print(f"Error: {exc}", file=sys.stderr)
-    sys.exit(1)
-if name == "main":
-main()
+if __name__ == "__main__":
+    raise SystemExit(main())
