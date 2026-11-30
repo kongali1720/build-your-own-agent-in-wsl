@@ -27,8 +27,8 @@ git clone https://github.com/kongali1720/build-your-own-agent-in-wsl.git
 cd build-your-own-agent-in-wsl
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # isi API key
-python agent.py
+cp .env.example .env
+python examples/02_first_call.py
 ```
 
 ## 📚 Tutorial Outline
@@ -45,9 +45,9 @@ python agent.py
 ## 🗺️ Roadmap
 
 - [x] Repo scaffold
-- [ ] Step 1: Setup guide
-- [ ] Step 2: First LLM call
-- [ ] Step 3: Add tools
+- [x] Step 1: Setup guide
+- [x] Step 2: First LLM call
+- [x] Step 3: Add tools
 - [ ] Step 4: Agent loop
 - [ ] Step 5: Memory
 - [ ] v1.0 release
@@ -83,4 +83,3 @@ to open-source work.
 **KONGALI1720 — Open Source Ecosystem**
 
 </div>
-
